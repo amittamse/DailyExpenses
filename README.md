@@ -71,7 +71,7 @@ app/src/main/java/com/dailyexpenses/app/
 └── util/
     ├── Categories.kt            # Built-in category list (emoji, name, color)
     ├── Receipts.kt              # Image import: downscale + JPEG compress into private storage
-    └── Formatting.kt            # ₹ currency formatting
+    └── Formatting.kt            # $ currency formatting
 ```
 
 ### Data storage
