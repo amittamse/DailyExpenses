@@ -1,4 +1,4 @@
-# Khracha Pani 💰
+# Kharcha Pani 💰
 
 A simple, private Android app for tracking your daily expenses — with proper categories, receipt/screenshot attachments, and a monthly dashboard.
 
