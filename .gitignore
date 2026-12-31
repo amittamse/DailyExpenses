@@ -1,0 +1,21 @@
+# Gradle / Android build artifacts
+.gradle/
+build/
+app/build/
+local.properties
+*.keystore
+*.jks
+
+# Kotlin / IDE
+.kotlin/
+.idea/
+*.iml
+
+# OS cruft
+.DS_Store
+
+# Built APKs (rebuilt by ./gradlew assembleDebug)
+*.apk
+
+# Logs
+*.log
