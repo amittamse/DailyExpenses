@@ -41,9 +41,6 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_dashboard)
 
-        findViewById<androidx.appcompat.widget.Toolbar>(R.id.toolbar).title =
-            getString(R.string.app_name)
-
         db = ExpenseDb(this)
 
         val header = layoutInflater.inflate(R.layout.header_dashboard, listViewParent(), false)
