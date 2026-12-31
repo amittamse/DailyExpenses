@@ -6,9 +6,9 @@ A simple, private Android app for tracking your daily expenses — with proper c
 
 ## Screens
 
-| Dashboard | Add expense |
-|---|---|
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Add expense](docs/screenshots/add_expense.png) |
+| Dashboard | Add expense | Yearly overview |
+|---|---|---|
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Add expense](docs/screenshots/add_expense.png) | ![Yearly](docs/screenshots/yearly.png) |
 
 ## Features
 
@@ -17,6 +17,11 @@ A simple, private Android app for tracking your daily expenses — with proper c
 - Total spent for the month, average per day, expense count
 - Per-category breakdown with proportional color bars
 - Full list of the month's expenses
+
+### 📅 Yearly overview (⋮ menu)
+- Year navigator (‹ ›) — browse any year
+- Total spent for the year + expense count
+- Per-category totals for the whole year, with proportional bars
 
 ### ➕ Add / edit expense
 - Amount input with validation
@@ -63,7 +68,8 @@ Or copy the APK to your phone and open it (allow "install unknown apps" if promp
 
 ```
 app/src/main/java/com/dailyexpenses/app/
-├── MainActivity.kt              # Dashboard: month nav, totals, category bars, expense list
+├── MainActivity.kt              # Dashboard: month nav, totals, category bars, expense list, ⋮ menu
+├── YearlyActivity.kt            # Yearly overview: year nav, year total, per-category totals
 ├── AddExpenseActivity.kt        # Add/edit form: chips, date picker, camera/gallery attachment
 ├── ImageViewerActivity.kt       # Full-screen receipt viewer
 ├── data/ExpenseDb.kt            # SQLite storage + month-range queries

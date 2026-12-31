@@ -23,6 +23,10 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".YearlyActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".ImageViewerActivity"
             android:exported="false"
             android:theme="@style/Theme.DailyExpenses.ImageViewer" />

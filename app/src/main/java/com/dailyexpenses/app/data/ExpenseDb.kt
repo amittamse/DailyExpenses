@@ -103,6 +103,47 @@ class ExpenseDb(context: Context) :
         }
     }
 
+    /** [firstEpochDay, lastEpochDay] for a calendar year. */
+    fun yearBounds(year: Int): LongArray {
+        val first = GregorianCalendar(year, 0, 1, 12, 0, 0)
+        val last = GregorianCalendar(year, 11, 31, 12, 0, 0)
+        return longArrayOf(first.getTimeInMillis() / 86_400_000L, last.getTimeInMillis() / 86_400_000L)
+    }
+
+    /** Category totals for a calendar year, largest first. */
+    fun categoryTotalsForYear(year: Int): List<Pair<String, Double>> {
+        val (start, end) = yearBounds(year)
+        readableDatabase.rawQuery(
+            "SELECT category, SUM(amount) AS total FROM expenses " +
+                "WHERE epoch_day BETWEEN ? AND ? GROUP BY category ORDER BY total DESC",
+            arrayOf(start.toString(), end.toString())
+        ).use { c ->
+            val out = ArrayList<Pair<String, Double>>()
+            while (c.moveToNext()) out.add(c.getString(0) to c.getDouble(1))
+            return out
+        }
+    }
+
+    fun totalForYear(year: Int): Double {
+        val (start, end) = yearBounds(year)
+        readableDatabase.rawQuery(
+            "SELECT COALESCE(SUM(amount), 0) FROM expenses WHERE epoch_day BETWEEN ? AND ?",
+            arrayOf(start.toString(), end.toString())
+        ).use { c ->
+            return if (c.moveToFirst()) c.getDouble(0) else 0.0
+        }
+    }
+
+    fun countForYear(year: Int): Int {
+        val (start, end) = yearBounds(year)
+        readableDatabase.rawQuery(
+            "SELECT COUNT(*) FROM expenses WHERE epoch_day BETWEEN ? AND ?",
+            arrayOf(start.toString(), end.toString())
+        ).use { c ->
+            return if (c.moveToFirst()) c.getInt(0) else 0
+        }
+    }
+
     fun countForMonth(year: Int, month: Int): Int {
         val (start, end) = monthBounds(year, month)
         readableDatabase.rawQuery(

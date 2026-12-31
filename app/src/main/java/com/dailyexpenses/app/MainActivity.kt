@@ -71,6 +71,16 @@ class MainActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.fab).setOnClickListener {
             startActivity(Intent(this, AddExpenseActivity::class.java))
         }
+
+        findViewById<TextView>(R.id.menuBtn).setOnClickListener { anchor ->
+            val popup = android.widget.PopupMenu(this, anchor)
+            popup.menu.add(0, 1, 0, R.string.yearly_overview)
+            popup.setOnMenuItemClickListener {
+                startActivity(Intent(this, YearlyActivity::class.java))
+                true
+            }
+            popup.show()
+        }
     }
 
     /** Dummy parent used only for inflating the header view. */
